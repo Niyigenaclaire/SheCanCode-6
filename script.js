@@ -33,6 +33,11 @@
         taskDateInput.value = '';
     });
 
+    function deleteTask(id) {
+        tasks = tasks.filter(task => task.id !== id);
+        renderTasks();
+    }
+
     function renderTasks() {
         taskList.innerHTML = '';
         tasks.forEach(task => {
@@ -43,7 +48,13 @@
                     <h4 class="font-medium">${task.name}</h4>
                     <p class="text-sm text-gray-500">${task.date}</p>
                 </div>
+                <button class="delete-btn text-red-500 text-sm" data-id="${task.id}">Delete</button>
             `;
+            
+            taskEl.querySelector('.delete-btn').addEventListener('click', () => {
+                deleteTask(task.id);
+            });
+
             taskList.appendChild(taskEl);
         });
     }

@@ -52,6 +52,7 @@
 
     function deleteTask(id) {
         tasks = tasks.filter(task => task.id !== id);
+        saveTasks(); // Added saving on delete
         renderTasks();
     }
 
@@ -65,7 +66,7 @@
                     <h4 class="font-medium">${task.name}</h4>
                     <p class="text-sm text-gray-500">${task.date}</p>
                 </div>
-                <button class="delete-btn text-red-500 text-sm" data-id="${task.id}">Delete</button>
+                <button class="delete-btn text-red-500 text-sm hover:underline" data-id="${task.id}">Delete</button>
             `;
             
             taskEl.querySelector('.delete-btn').addEventListener('click', () => {

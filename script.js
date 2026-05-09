@@ -27,11 +27,16 @@
         };
 
         tasks.push(newTask);
+        saveTasks();
         renderTasks();
         
         taskNameInput.value = '';
         taskDateInput.value = '';
     });
+
+    function saveTasks() {
+        localStorage.setItem('studentTasks', JSON.stringify(tasks));
+    }
 
     function deleteTask(id) {
         tasks = tasks.filter(task => task.id !== id);

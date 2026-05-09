@@ -5,42 +5,137 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Task Tracker</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4f46e5',
+                        secondary: '#ec4899',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
     <script src="script.js" defer></script>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans">
-    <nav class="bg-indigo-600 text-white shadow-md">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <h1 class="text-xl font-bold">Trackr</h1>
+<body class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 min-h-screen antialiased text-gray-800 relative overflow-x-hidden">
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-indigo-300/20 blur-3xl"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-pink-300/20 blur-3xl"></div>
+    </div>
+
+    <nav class="w-full glass-panel sticky top-0 z-50 border-b border-white/40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white font-bold text-xl shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">Trackr</span>
+                </div>
+                <div class="hidden sm:block text-sm font-medium text-gray-500">Student Dashboard</div>
+            </div>
         </div>
     </nav>
-    <header class="py-12 text-center px-4">
-        <h2 class="text-3xl font-bold mb-2">Student Task Tracker</h2>
-        <p class="text-gray-600">Manage your assignments efficiently.</p>
+
+    <header class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 text-center">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 mb-4">
+            Master Your <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">Schedule</span>
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg md:text-xl text-gray-600 mx-auto">
+            Stay on top of your assignments and exams. A beautifully simple task tracker designed for students.
+        </p>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 pb-20 grid grid-cols-1 md:grid-cols-2 gap-8">
-        <section class="bg-white p-6 rounded-lg shadow">
-            <h3 class="text-lg font-semibold mb-4">New Task</h3>
-            <form id="task-form" class="space-y-4">
-                <div id="form-alert" class="hidden text-red-500 text-sm mb-2">Please fill out all fields.</div>
-                <div>
-                    <label class="block text-sm mb-1">Task Name</label>
-                    <input type="text" id="task-name" class="w-full border rounded p-2" placeholder="Task name">
-                </div>
-                <div>
-                    <label class="block text-sm mb-1">Due Date</label>
-                    <input type="date" id="task-date" class="w-full border rounded p-2">
-                </div>
-                <button type="submit" class="w-full bg-indigo-600 text-white rounded p-2">Add Task</button>
-            </form>
-        </section>
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <section class="lg:col-span-4 lg:sticky lg:top-24">
+                <div class="glass-panel rounded-2xl shadow-xl p-6 md:p-8 border border-white/60">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                        New Task
+                    </h2>
+                    
+                    <form id="task-form" class="space-y-5">
+                        <div id="form-alert" class="hidden bg-red-50 border-l-4 border-red-500 p-4 rounded-md fade-in">
+                            <div class="flex">
+                                <div class="ml-3"><p class="text-sm text-red-700">Please fill out all fields.</p></div>
+                            </div>
+                        </div>
 
-        <section class="bg-white p-6 rounded-lg shadow">
-            <h3 class="text-lg font-semibold mb-4">Your Tasks</h3>
-            <div id="task-list" class="space-y-3">
-                <!-- Tasks will appear here -->
-            </div>
-        </section>
+                        <div>
+                            <label for="task-name" class="block text-sm font-medium text-gray-700 mb-1">What needs to be done?</label>
+                            <input type="text" id="task-name" placeholder="e.g., Complete Math Assignment" 
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200 bg-white/50 backdrop-blur-sm outline-none shadow-sm placeholder-gray-400">
+                        </div>
+                        
+                        <div>
+                            <label for="task-date" class="block text-sm font-medium text-gray-700 mb-1">Due Date</label>
+                            <input type="date" id="task-date" 
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200 bg-white/50 backdrop-blur-sm outline-none shadow-sm text-gray-700">
+                        </div>
+                        
+                        <button type="submit" 
+                            class="w-full py-3 px-4 bg-gradient-to-r from-primary to-secondary hover:from-indigo-700 hover:to-pink-600 text-white font-semibold rounded-xl shadow-lg shadow-indigo-200 transform transition-all duration-200 hover:-translate-y-1 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary flex justify-center items-center gap-2">
+                            <span>Add Task</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="lg:col-span-8">
+                <div class="glass-panel rounded-2xl shadow-xl p-6 md:p-8 border border-white/60 min-h-[400px]">
+                    <div class="flex justify-between items-end mb-6 border-b border-gray-100 pb-4">
+                        <h2 class="text-2xl font-bold flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                            </svg>
+                            Your Tasks
+                        </h2>
+                        <span id="task-count" class="text-sm font-medium bg-gray-100 text-gray-600 py-1 px-3 rounded-full">0 Tasks</span>
+                    </div>
+
+                    <div id="empty-state" class="text-center py-16 px-4 fade-in">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-indigo-50 mb-4 text-indigo-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900 mb-1">No tasks yet</h3>
+                        <p class="text-gray-500">Add a task using the form to get started.</p>
+                    </div>
+
+                    <div id="task-list" class="space-y-4 hidden"></div>
+                </div>
+            </section>
+        </div>
     </main>
 </body>
 </html>

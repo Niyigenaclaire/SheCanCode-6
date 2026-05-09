@@ -7,6 +7,11 @@
 
     let tasks = [];
 
+    function init() {
+        loadTasks();
+        renderTasks();
+    }
+
     taskForm.addEventListener('submit', (e) => {
         e.preventDefault();
         
@@ -38,6 +43,13 @@
         localStorage.setItem('studentTasks', JSON.stringify(tasks));
     }
 
+    function loadTasks() {
+        const savedTasks = localStorage.getItem('studentTasks');
+        if (savedTasks) {
+            tasks = JSON.parse(savedTasks);
+        }
+    }
+
     function deleteTask(id) {
         tasks = tasks.filter(task => task.id !== id);
         renderTasks();
@@ -63,4 +75,6 @@
             taskList.appendChild(taskEl);
         });
     }
+
+    init();
 });

@@ -3,6 +3,9 @@
     const taskNameInput = document.getElementById('task-name');
     const taskDateInput = document.getElementById('task-date');
     const formAlert = document.getElementById('form-alert');
+    const taskList = document.getElementById('task-list');
+
+    let tasks = [];
 
     taskForm.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -16,10 +19,32 @@
         }
 
         formAlert.classList.add('hidden');
-        console.log('Valid Input:', name, date);
         
-        // Reset Inputs
+        const newTask = {
+            id: Date.now().toString(),
+            name: name,
+            date: date
+        };
+
+        tasks.push(newTask);
+        renderTasks();
+        
         taskNameInput.value = '';
         taskDateInput.value = '';
     });
+
+    function renderTasks() {
+        taskList.innerHTML = '';
+        tasks.forEach(task => {
+            const taskEl = document.createElement('div');
+            taskEl.className = 'flex justify-between items-center p-3 bg-gray-50 border rounded';
+            taskEl.innerHTML = `
+                <div>
+                    <h4 class="font-medium">${task.name}</h4>
+                    <p class="text-sm text-gray-500">${task.date}</p>
+                </div>
+            `;
+            taskList.appendChild(taskEl);
+        });
+    }
 });
